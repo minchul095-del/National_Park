@@ -1,0 +1,777 @@
+<!DOCTYPE html><html lang="ko"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>국립공원·산림보호구역 관광 개발 인허가 사전 진단 대시보드</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#C86D2D',
+        'success': '#1B6B3A',
+        'on-success': '#FFFFFF',
+        'success-container': '#E6F4EA',
+        'on-success-container': '#0F4624',
+        'warning': '#974805',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF1E5',
+        'on-warning-container': '#522300',
+        'light-primary': '#003629',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B4D3E',
+        'light-on-primary-container': '#8ABDA9',
+        'light-secondary': '#974805',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD9753',
+        'light-on-secondary-container': '#6F3200',
+        'light-tertiary': '#4C221C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#673831',
+        'light-on-tertiary-container': '#E4A399',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9FAF7',
+        'light-on-background': '#191C1B',
+        'light-surface': '#F9FAF7',
+        'light-surface-dim': '#D9DAD8',
+        'light-surface-bright': '#F9FAF7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F4F1',
+        'light-surface-container': '#EDEEEB',
+        'light-surface-container-high': '#E7E8E6',
+        'light-surface-container-highest': '#E2E3E0',
+        'light-on-surface': '#191C1B',
+        'light-surface-variant': '#DCE5DF',
+        'light-on-surface-variant': '#404945',
+        'light-outline': '#707974',
+        'light-outline-variant': '#C0C9C3',
+        'light-inverse-surface': '#2E312F',
+        'light-inverse-on-surface': '#F0F1EE',
+        'light-inverse-primary': '#9ED1BD',
+        'dark-primary': '#9ED1BD',
+        'dark-on-primary': '#00382A',
+        'dark-primary-container': '#1B4D3E',
+        'dark-on-primary-container': '#8ABDA9',
+        'dark-secondary': '#FFB68A',
+        'dark-on-secondary': '#522300',
+        'dark-secondary-container': '#914300',
+        'dark-on-secondary-container': '#FFC5A3',
+        'dark-tertiary': '#FAB6AC',
+        'dark-on-tertiary': '#4E241E',
+        'dark-tertiary-container': '#673831',
+        'dark-on-tertiary-container': '#E4A399',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111413',
+        'dark-on-background': '#E2E3E0',
+        'dark-surface': '#111413',
+        'dark-surface-dim': '#111413',
+        'dark-surface-bright': '#373A38',
+        'dark-surface-container-lowest': '#0C0F0D',
+        'dark-surface-container-low': '#191C1B',
+        'dark-surface-container': '#1D201F',
+        'dark-surface-container-high': '#282B29',
+        'dark-surface-container-highest': '#333534',
+        'dark-on-surface': '#E2E3E0',
+        'dark-surface-variant': '#404945',
+        'dark-on-surface-variant': '#C0C9C3',
+        'dark-outline': '#8A938E',
+        'dark-outline-variant': '#404945',
+        'dark-inverse-surface': '#E2E3E0',
+        'dark-inverse-on-surface': '#2E312F',
+        'dark-inverse-primary': '#376757',
+      },
+      borderRadius: {
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '4px',
+        'lg': '6px',
+        'xl': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Gowun Batang"', 'sans-serif'],
+        'headline': ['"Gowun Batang"', 'sans-serif'],
+        'title': ['"Noto Sans KR"', 'sans-serif'],
+        'body': ['"Noto Sans KR"', 'sans-serif'],
+        'label': ['"Noto Sans KR"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '140ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Sans+KR:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] w-full bg-light-surface flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top App Header -->
+    <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-xl py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">analytics</span>
+        </div>
+        <div>
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface leading-tight">국립공원·산림보호구역 사전 진단 대시보드</h1>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">법정 보호종 서식지 훼손 사전 진단 및 산림보호구역 면적 비중 통합 비교 (팀 산림지킴이 · A안)</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant bg-light-surface-container-low border border-light-outline-variant px-gutter-sm py-gutter-xs rounded-sm">국립공원 생물자원(582건) · 산림보호구역(22행)</span>
+        <!-- COMPONENT: button-with-icon -->
+        <button id="top-copy-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-light-primary text-light-on-primary border border-light-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">검토 요약 복사</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Analytical Workspace -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- To-Be Step 1: Control Strip (Park & Region Selection) -->
+      <section aria-label="검토 대상 국립공원 및 시도 선택" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">대상 국립공원</span>
+            <nav aria-label="국립공원 선택" class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant">
+              <button type="button" data-park-btn="속리산" data-component-id="button-park-active" data-component-type="button" data-component-variant="primary" class="px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">속리산</span>
+              </button>
+              <button type="button" data-park-btn="오대산" data-component-id="button-park-inactive" data-component-type="button" data-component-variant="secondary" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">오대산</span>
+              </button>
+              <button type="button" data-park-btn="변산반도" data-component-id="button-park-inactive" data-component-type="button" data-component-variant="secondary" class="px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">변산반도</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="flex items-center gap-gutter-sm">
+            <label for="region-scope-select" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">산림보호구역 기준</label>
+            <select id="region-scope-select" class="rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-sm py-gutter-xs px-gutter-sm focus:border-light-primary focus:ring-0">
+              <option value="all">전체 (국유림 지방청 + 시도별)</option>
+              <option value="local">공사유림·타부처국유림 (시도별)</option>
+              <option value="national">산림청소관국유림 (지방청별)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span id="linked-region-pill" data-design-text-token="body-sm" class="font-body text-body-sm text-light-primary bg-light-surface-variant px-gutter-sm py-gutter-xs rounded-sm">연계 권역: 충청북도 · 중부지방청</span>
+        </div>
+      </section>
+
+      <!-- Top 4 KPI Summary Strip -->
+      <section aria-label="핵심 진단 지표" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">선택 공원 고유 종수 (Q1)</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-unique-species" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">38종</span>
+            <span id="kpi-record-count" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">조사 387건</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">선택 공원 총 개체수 (Q1)</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-total-ind" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">4,772개체</span>
+            <span id="kpi-top-class" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">포유류 최다</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">관할 시도 보호구역 총면적 (Q3)</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-local-ha" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface tabular-nums">12,315 ha</span>
+            <span id="kpi-local-name" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">충청북도</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-kpi" data-component-type="card" data-component-variant="outlined" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">산림유전자원 보호구역 비중 (Q3)</span>
+          <div class="flex items-baseline justify-between gap-gutter-sm">
+            <span id="kpi-genetic-pct" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">0.0%</span>
+            <span id="kpi-agency-pct" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary tabular-nums">지방청 17.7%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Row 1: Q1 (National Park Comparison) & Q2 (Taxonomic Donut + Monthly Trend) -->
+      <section aria-label="국립공원 생물자원 비교 및 분류군 추이" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+
+        <!-- Q1 Card -->
+        <article class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Q1 · 국립공원별 생물자원 비교</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">출현 고유 종수 및 총 개체수 순위</h2>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant shrink-0">
+              <button type="button" data-q1-metric="species" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">고유 종수</span>
+              </button>
+              <button type="button" data-q1-metric="individuals" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">총 개체수</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Q1 Horizontal Bar Chart -->
+          <div id="q1-bars-container" class="flex flex-col gap-gutter-md py-gutter-xs"></div>
+
+          <!-- Q1 Ranking Summary Table -->
+          <div class="mt-auto border border-light-outline-variant rounded overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">국립공원</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">고유 종수</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">조사 건수</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">총 개체수</span></th>
+                </tr>
+              </thead>
+              <tbody id="q1-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- Q2 Card -->
+        <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-start justify-between gap-gutter-sm border-b border-light-outline-variant pb-gutter-sm">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Q2 · 선택 공원 분류군 구성 및 월별 조사 추이</span>
+              <h2 id="q2-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">속리산 분류군별 비율(%) 및 2024년 월별 조사 건수</h2>
+            </div>
+            <span id="q2-peak-badge" data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-warning-container text-on-warning-container border border-warning px-gutter-sm py-gutter-xs rounded-sm shrink-0">4월 114건 정점</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-md items-center">
+            <!-- Q2 Donut Chart + Legend -->
+            <div class="md:col-span-5 flex flex-col items-center gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md">
+              <svg id="q2-donut-svg" viewBox="0 0 180 180" class="w-40 h-40" role="img" aria-label="분류군별 구성비 도넛 차트"></svg>
+              <div id="q2-donut-legend" class="w-full flex flex-col gap-gutter-xs"></div>
+            </div>
+
+            <!-- Q2 Monthly Line Chart -->
+            <div class="md:col-span-7 flex flex-col gap-gutter-sm bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-md h-full justify-between">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="title-sm" class="font-title text-title-sm text-light-on-surface">2024년 월별 출현 조사 건수 추이</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">1월 ~ 11월</span>
+              </div>
+              <svg id="q2-line-svg" viewBox="0 0 420 180" class="w-full h-44" role="img" aria-label="월별 조사 추이 꺾은선 그래프"></svg>
+              <p id="q2-insight" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty"></p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Row 2: Q3 (Forest Protected Area Types & Forest Genetic Resource %) -->
+      <section aria-label="시도 및 지방청별 산림보호구역 유형 구성 비교" class="bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-light-outline-variant pb-gutter-sm">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Q3 · 전체 보호구역 면적 대비 산림유전자원 보호구역 비중(%)</span>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">시도 · 지방청별 산림보호구역 유형 구성 비교 (ha)</h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">산림유전자원</span></span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-light-primary-container inline-block opacity-50"></span><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">수원함양(1·2·3종)</span></span>
+              <span class="inline-flex items-center gap-gutter-xs"><span class="w-3 h-3 rounded-sm bg-accent inline-block"></span><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">경관·재해방지</span></span>
+            </div>
+            <div class="flex items-center gap-gutter-xs bg-light-surface-container-low p-gutter-xs rounded border border-light-outline-variant">
+              <button type="button" data-q3-sort="pct" class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">유전자원 비중순</span>
+              </button>
+              <button type="button" data-q3-sort="total" class="px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">총면적순</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+          <!-- Stacked Horizontal Bars (Top 8 Regions) -->
+          <div id="q3-stacked-bars" class="lg:col-span-5 flex flex-col gap-gutter-sm"></div>
+
+          <!-- Full Comparison Table -->
+          <div class="lg:col-span-7 border border-light-outline-variant rounded overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">관할 · 지역</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">전체 면적(ha)</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">산림유전자원(ha)</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">유전자원 비중</span></th>
+                  <th scope="col" class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">수원함양 합계(ha)</span></th>
+                </tr>
+              </thead>
+              <tbody id="q3-table-body" class="divide-y divide-light-outline-variant"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- To-Be Step 3: Environmental Impact Pre-Review Brief -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-low border border-light-outline-variant rounded p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">To-Be · 환경영향평가 초기 협의 기초 요약</h2>
+            <p id="brief-subtitle" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">선택한 국립공원 및 관할 권역의 분석 결과를 검토 보고서 기초 자료로 바로 활용할 수 있습니다.</p>
+          </div>
+          <span id="copy-toast" data-design-text-token="body-sm" class="font-body text-body-sm text-success opacity-0 transition-opacity duration-state-change">요약 문안이 클립보드에 복사되었습니다.</span>
+        </header>
+        <p id="brief-body" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface text-pretty bg-light-surface-container-lowest border border-light-outline-variant rounded p-gutter-md"></p>
+      </article>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const PARKS = {
+        '속리산': {
+          uniqueSpecies: 38,
+          rows: 387,
+          individuals: 4772,
+          localRegion: '충청북도',
+          agencyRegion: '중부지방청',
+          topClassLabel: '포유류 최다',
+          classes: [
+            { name: '포유류', count: 150, color: '#C86D2D' },
+            { name: '외래꽃사슴', count: 130, color: '#974805' },
+            { name: '관속식물류', count: 107, color: '#003629' }
+          ],
+          months: [
+            { m: '1월', v: 30 }, { m: '2월', v: 33 }, { m: '3월', v: 28 }, { m: '4월', v: 114 },
+            { m: '5월', v: 36 }, { m: '6월', v: 22 }, { m: '7월', v: 25 }, { m: '8월', v: 18 },
+            { m: '9월', v: 49 }, { m: '10월', v: 31 }, { m: '11월', v: 1 }
+          ],
+          peakLabel: '4월 114건 정점',
+          insight: '춘계(4월) 관속식물류 조사 집중(114건)과 외래꽃사슴(130건)·포유류(150건) 출현 비중이 높습니다.'
+        },
+        '오대산': {
+          uniqueSpecies: 57,
+          rows: 169,
+          individuals: 1269,
+          localRegion: '강원도',
+          agencyRegion: '동부지방청',
+          topClassLabel: '관속식물류 최다',
+          classes: [
+            { name: '관속식물류', count: 95, color: '#003629' },
+            { name: '포유류', count: 56, color: '#C86D2D' },
+            { name: '조류', count: 17, color: '#376757' },
+            { name: '파충류', count: 1, color: '#974805' }
+          ],
+          months: [
+            { m: '1월', v: 14 }, { m: '2월', v: 6 }, { m: '3월', v: 7 }, { m: '4월', v: 60 },
+            { m: '5월', v: 24 }, { m: '6월', v: 18 }, { m: '7월', v: 14 }, { m: '8월', v: 11 },
+            { m: '9월', v: 12 }, { m: '10월', v: 0 }, { m: '11월', v: 3 }
+          ],
+          peakLabel: '4월 60건 정점',
+          insight: '비교 대상 3개 공원 중 고유 종수(57종)가 가장 많으며 관속식물류 비중이 56.2%로 우세합니다.'
+        },
+        '변산반도': {
+          uniqueSpecies: 6,
+          rows: 26,
+          individuals: 1551,
+          localRegion: '전라북도',
+          agencyRegion: '서부지방청',
+          topClassLabel: '포유류 76.9%',
+          classes: [
+            { name: '포유류', count: 20, color: '#C86D2D' },
+            { name: '관속식물류', count: 6, color: '#003629' }
+          ],
+          months: [
+            { m: '1월', v: 20 }, { m: '2월', v: 0 }, { m: '3월', v: 3 }, { m: '4월', v: 3 },
+            { m: '5월', v: 0 }, { m: '6월', v: 0 }, { m: '7월', v: 0 }, { m: '8월', v: 0 },
+            { m: '9월', v: 0 }, { m: '10월', v: 0 }, { m: '11월', v: 0 }
+          ],
+          peakLabel: '1월 20건 집중',
+          insight: '변산바람꽃 등 6개 고유종에 개체수가 집중되어 있으며 동계(1월) 포유류 조사가 76.9%를 차지합니다.'
+        }
+      };
+
+      const FOREST_ZONES = [
+        { group: 'national', groupLabel: '국유림', region: '북부지방청', total: 152690, genetic: 85764, water: 66736, other: 190 },
+        { group: 'national', groupLabel: '국유림', region: '동부지방청', total: 76030, genetic: 37944, water: 38038, other: 48 },
+        { group: 'national', groupLabel: '국유림', region: '남부지방청', total: 38730, genetic: 33390, water: 4008, other: 1332 },
+        { group: 'national', groupLabel: '국유림', region: '서부지방청', total: 22528, genetic: 6011, water: 15128, other: 1389 },
+        { group: 'national', groupLabel: '국유림', region: '중부지방청', total: 18122, genetic: 3201, water: 14660, other: 261 },
+        { group: 'local', groupLabel: '시도', region: '전라북도', total: 26798, genetic: 0, water: 23534, other: 3264 },
+        { group: 'local', groupLabel: '시도', region: '경상북도', total: 26592, genetic: 4998, water: 15926, other: 5668 },
+        { group: 'local', groupLabel: '시도', region: '경상남도', total: 20271, genetic: 78, water: 18219, other: 1974 },
+        { group: 'local', groupLabel: '시도', region: '강원도', total: 15844, genetic: 781, water: 14623, other: 440 },
+        { group: 'local', groupLabel: '시도', region: '경기도', total: 12878, genetic: 200, water: 11656, other: 1022 },
+        { group: 'local', groupLabel: '시도', region: '충청북도', total: 12315, genetic: 1, water: 12314, other: 0 },
+        { group: 'local', groupLabel: '시도', region: '충청남도', total: 11888, genetic: 141, water: 9315, other: 2432 },
+        { group: 'local', groupLabel: '시도', region: '전라남도', total: 10092, genetic: 54, water: 7409, other: 2629 },
+        { group: 'local', groupLabel: '시도', region: '울산광역시', total: 4403, genetic: 0, water: 4322, other: 81 }
+      ].map(z => ({ ...z, pct: z.total > 0 ? (z.genetic / z.total) * 100 : 0 }));
+
+      let state = {
+        park: '속리산',
+        q1Metric: 'species',
+        q3Scope: 'all',
+        q3Sort: 'pct'
+      };
+
+      function renderQ1() {
+        const list = Object.keys(PARKS).map(name => ({ name, ...PARKS[name] }));
+        list.sort((a, b) => state.q1Metric === 'species' ? b.uniqueSpecies - a.uniqueSpecies : b.individuals - a.individuals);
+        const maxVal = state.q1Metric === 'species' ? 57 : 4772;
+
+        const barsEl = document.getElementById('q1-bars-container');
+        barsEl.innerHTML = '';
+        list.forEach(item => {
+          const val = state.q1Metric === 'species' ? item.uniqueSpecies : item.individuals;
+          const pct = Math.max(8, Math.round((val / maxVal) * 100));
+          const isSel = item.name === state.park;
+          const unit = state.q1Metric === 'species' ? '종' : '개체';
+          const row = document.createElement('div');
+          row.className = 'flex flex-col gap-gutter-xs';
+          row.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg ${isSel ? 'text-light-primary' : 'text-light-on-surface'}">${item.name} 국립공원</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${val.toLocaleString('ko-KR')}${unit}</span>
+            </div>
+            <div class="w-full h-3 bg-light-surface-container rounded-sm overflow-hidden">
+              <div class="h-full ${isSel ? 'bg-light-primary' : 'bg-light-primary-container opacity-50'} transition-all duration-state-change" style="width: ${pct}%;"></div>
+            </div>
+          `;
+          barsEl.appendChild(row);
+        });
+
+        const tbody = document.getElementById('q1-table-body');
+        tbody.innerHTML = '';
+        list.forEach(item => {
+          const isSel = item.name === state.park;
+          const tr = document.createElement('tr');
+          tr.className = isSel ? 'bg-light-surface-variant' : 'hover:bg-light-surface-container-low';
+          tr.innerHTML = `
+            <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${item.name}</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${item.uniqueSpecies}종</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${item.rows}건</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${item.individuals.toLocaleString('ko-KR')}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderQ2() {
+        const p = PARKS[state.park];
+        document.getElementById('q2-title').textContent = `${state.park} 분류군별 비율(%) 및 2024년 월별 조사 건수`;
+        document.getElementById('q2-peak-badge').textContent = p.peakLabel;
+        document.getElementById('q2-insight').textContent = p.insight;
+
+        // Donut SVG
+        const donut = document.getElementById('q2-donut-svg');
+        const legend = document.getElementById('q2-donut-legend');
+        donut.innerHTML = '';
+        legend.innerHTML = '';
+
+        const total = p.classes.reduce((s, c) => s + c.count, 0);
+        const r = 64;
+        const cx = 90;
+        const cy = 90;
+        const circ = 2 * Math.PI * r;
+        let offset = 0;
+
+        p.classes.forEach(c => {
+          const ratio = c.count / total;
+          const seg = ratio * circ;
+          const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', cx);
+          circle.setAttribute('cy', cy);
+          circle.setAttribute('r', r);
+          circle.setAttribute('fill', 'none');
+          circle.setAttribute('stroke', c.color);
+          circle.setAttribute('stroke-width', '24');
+          circle.setAttribute('stroke-dasharray', `${seg} ${circ - seg}`);
+          circle.setAttribute('stroke-dashoffset', `${-offset}`);
+          circle.setAttribute('transform', `rotate(-90 ${cx} ${cy})`);
+          donut.appendChild(circle);
+          offset += seg;
+
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between gap-gutter-xs';
+          item.innerHTML = `
+            <span class="inline-flex items-center gap-gutter-xs">
+              <span class="w-2.5 h-2.5 rounded-sm inline-block shrink-0" style="background-color: ${c.color};"></span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${c.name}</span>
+            </span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${(ratio * 100).toFixed(1)}% (${c.count})</span>
+          `;
+          legend.appendChild(item);
+        });
+
+        const centerText = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+        centerText.setAttribute('x', cx);
+        centerText.setAttribute('y', cy + 5);
+        centerText.setAttribute('text-anchor', 'middle');
+        centerText.setAttribute('font-family', 'JetBrains Mono, monospace');
+        centerText.setAttribute('font-size', '15');
+        centerText.setAttribute('font-weight', '600');
+        centerText.setAttribute('fill', '#191C1B');
+        centerText.textContent = `${total}건`;
+        donut.appendChild(centerText);
+
+        // Line Chart SVG
+        const lineSvg = document.getElementById('q2-line-svg');
+        lineSvg.innerHTML = '';
+        const maxM = Math.max(...p.months.map(m => m.v), 10);
+        const padL = 28;
+        const padR = 16;
+        const padT = 16;
+        const padB = 28;
+        const w = 420 - padL - padR;
+        const h = 180 - padT - padB;
+
+        // Horizontal grid
+        [0, 0.5, 1].forEach(frac => {
+          const y = padT + h - frac * h;
+          const gl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          gl.setAttribute('x1', padL);
+          gl.setAttribute('x2', 420 - padR);
+          gl.setAttribute('y1', y);
+          gl.setAttribute('y2', y);
+          gl.setAttribute('stroke', '#C0C9C3');
+          gl.setAttribute('stroke-dasharray', '3 3');
+          lineSvg.appendChild(gl);
+
+          const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          lbl.setAttribute('x', padL - 6);
+          lbl.setAttribute('y', y + 3);
+          lbl.setAttribute('text-anchor', 'end');
+          lbl.setAttribute('font-size', '10');
+          lbl.setAttribute('font-family', 'JetBrains Mono, monospace');
+          lbl.setAttribute('fill', '#707974');
+          lbl.textContent = Math.round(maxM * frac);
+          lineSvg.appendChild(lbl);
+        });
+
+        const pts = p.months.map((m, idx) => {
+          const x = padL + (idx / (p.months.length - 1)) * w;
+          const y = padT + h - (m.v / maxM) * h;
+          return { x, y, ...m };
+        });
+
+        const pathD = pts.map((pt, i) => (i === 0 ? `M ${pt.x} ${pt.y}` : `L ${pt.x} ${pt.y}`)).join(' ');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        poly.setAttribute('d', pathD);
+        poly.setAttribute('fill', 'none');
+        poly.setAttribute('stroke', '#003629');
+        poly.setAttribute('stroke-width', '2.2');
+        lineSvg.appendChild(poly);
+
+        pts.forEach(pt => {
+          const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          dot.setAttribute('cx', pt.x);
+          dot.setAttribute('cy', pt.y);
+          dot.setAttribute('r', '3.5');
+          dot.setAttribute('fill', pt.v === maxM ? '#C86D2D' : '#003629');
+          dot.setAttribute('stroke', '#FFFFFF');
+          dot.setAttribute('stroke-width', '1.5');
+          lineSvg.appendChild(dot);
+
+          const xl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+          xl.setAttribute('x', pt.x);
+          xl.setAttribute('y', 180 - 8);
+          xl.setAttribute('text-anchor', 'middle');
+          xl.setAttribute('font-size', '10');
+          xl.setAttribute('font-family', 'Noto Sans KR, sans-serif');
+          xl.setAttribute('fill', '#707974');
+          xl.textContent = pt.m;
+          lineSvg.appendChild(xl);
+        });
+      }
+
+      function renderQ3() {
+        const p = PARKS[state.park];
+        let rows = FOREST_ZONES.filter(z => state.q3Scope === 'all' || z.group === state.q3Scope);
+        rows.sort((a, b) => state.q3Sort === 'pct' ? b.pct - a.pct : b.total - a.total);
+
+        const barsContainer = document.getElementById('q3-stacked-bars');
+        barsContainer.innerHTML = '';
+        rows.slice(0, 7).forEach(z => {
+          const genW = z.total > 0 ? (z.genetic / z.total) * 100 : 0;
+          const watW = z.total > 0 ? (z.water / z.total) * 100 : 0;
+          const othW = Math.max(0, 100 - genW - watW);
+          const isLinked = z.region === p.localRegion || z.region === p.agencyRegion;
+          const div = document.createElement('div');
+          div.className = 'flex flex-col gap-gutter-xs';
+          div.innerHTML = `
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm ${isLinked ? 'text-light-primary' : 'text-light-on-surface'}">${z.region} (${z.groupLabel})</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">유전자원 ${z.pct.toFixed(1)}%</span>
+            </div>
+            <div class="w-full h-3.5 bg-light-surface-container rounded-sm overflow-hidden flex">
+              <div class="h-full bg-light-primary" style="width: ${genW.toFixed(1)}%;"></div>
+              <div class="h-full bg-light-primary-container opacity-50" style="width: ${watW.toFixed(1)}%;"></div>
+              <div class="h-full bg-accent" style="width: ${othW.toFixed(1)}%;"></div>
+            </div>
+          `;
+          barsContainer.appendChild(div);
+        });
+
+        const tbody = document.getElementById('q3-table-body');
+        tbody.innerHTML = '';
+        rows.slice(0, 9).forEach(z => {
+          const isLinked = z.region === p.localRegion || z.region === p.agencyRegion;
+          const tr = document.createElement('tr');
+          tr.className = isLinked ? 'bg-light-surface-variant' : 'hover:bg-light-surface-container-low';
+          tr.innerHTML = `
+            <td class="px-gutter-sm py-gutter-xs"><span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">${z.region}</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${z.total.toLocaleString('ko-KR')}</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface tabular-nums">${z.genetic.toLocaleString('ko-KR')}</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-secondary tabular-nums">${z.pct.toFixed(1)}%</span></td>
+            <td class="px-gutter-sm py-gutter-xs text-right"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${z.water.toLocaleString('ko-KR')}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderKPIsAndBrief() {
+        const p = PARKS[state.park];
+        const localZ = FOREST_ZONES.find(z => z.region === p.localRegion);
+        const agencyZ = FOREST_ZONES.find(z => z.region === p.agencyRegion);
+
+        document.getElementById('linked-region-pill').textContent = `연계 권역: ${p.localRegion} · ${p.agencyRegion}`;
+        document.getElementById('kpi-unique-species').textContent = `${p.uniqueSpecies}종`;
+        document.getElementById('kpi-record-count').textContent = `조사 ${p.rows}건`;
+        document.getElementById('kpi-total-ind').textContent = `${p.individuals.toLocaleString('ko-KR')}개체`;
+        document.getElementById('kpi-top-class').textContent = p.topClassLabel;
+        document.getElementById('kpi-local-ha').textContent = `${localZ.total.toLocaleString('ko-KR')} ha`;
+        document.getElementById('kpi-local-name').textContent = p.localRegion;
+        document.getElementById('kpi-genetic-pct').textContent = `${localZ.pct.toFixed(1)}%`;
+        document.getElementById('kpi-agency-pct').textContent = `${p.agencyRegion} ${agencyZ.pct.toFixed(1)}%`;
+
+        document.getElementById('brief-body').textContent =
+          `[사전 진단 요약] ${state.park} 국립공원은 총 ${p.rows}건의 생물자원 조사에서 고유 종수 ${p.uniqueSpecies}종(${p.individuals.toLocaleString('ko-KR')}개체)이 확인되었으며, ${p.insight} 연계 권역인 ${p.localRegion} 산림보호구역 전체 면적(${localZ.total.toLocaleString('ko-KR')} ha) 중 산림유전자원 보호구역 비중은 ${localZ.pct.toFixed(1)}%이며, 관할 ${p.agencyRegion} 국유림 내 비중은 ${agencyZ.pct.toFixed(1)}%(${agencyZ.genetic.toLocaleString('ko-KR')} ha)로 나타나 초기 인허가 협의 시 보전 우선순위 검토가 필요합니다.`;
+      }
+
+      function renderAll() {
+        renderKPIsAndBrief();
+        renderQ1();
+        renderQ2();
+        renderQ3();
+      }
+
+      // Park switcher
+      document.querySelectorAll('[data-park-btn]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.park = btn.getAttribute('data-park-btn');
+          document.querySelectorAll('[data-park-btn]').forEach(b => {
+            const active = b.getAttribute('data-park-btn') === state.park;
+            b.setAttribute('data-component-id', active ? 'button-park-active' : 'button-park-inactive');
+            b.setAttribute('data-component-variant', active ? 'primary' : 'secondary');
+            b.className = active
+              ? 'px-gutter-md py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'px-gutter-md py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change';
+          });
+          renderAll();
+        });
+      });
+
+      // Q1 metric toggle
+      document.querySelectorAll('[data-q1-metric]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q1Metric = btn.getAttribute('data-q1-metric');
+          document.querySelectorAll('[data-q1-metric]').forEach(b => {
+            const active = b.getAttribute('data-q1-metric') === state.q1Metric;
+            b.className = active
+              ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          renderQ1();
+        });
+      });
+
+      // Q3 scope & sort
+      document.getElementById('region-scope-select').addEventListener('change', (e) => {
+        state.q3Scope = e.target.value;
+        renderQ3();
+      });
+
+      document.querySelectorAll('[data-q3-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.q3Sort = btn.getAttribute('data-q3-sort');
+          document.querySelectorAll('[data-q3-sort]').forEach(b => {
+            const active = b.getAttribute('data-q3-sort') === state.q3Sort;
+            b.className = active
+              ? 'px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary transition-colors duration-state-change'
+              : 'px-gutter-sm py-gutter-xs rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+          });
+          renderQ3();
+        });
+      });
+
+      // Copy brief
+      document.getElementById('top-copy-btn').addEventListener('click', () => {
+        const text = document.getElementById('brief-body').textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+        const toast = document.getElementById('copy-toast');
+        toast.classList.remove('opacity-0');
+        setTimeout(() => toast.classList.add('opacity-0'), 2000);
+      });
+
+      renderAll();
+    })();
+  </script>
+
+
+</body></html>
